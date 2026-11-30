@@ -2,6 +2,7 @@
 import logging
 # Path is used for file paths (database file, local HTML file)
 from pathlib import Path
+from collector.search import init_search_index
 
 
 # Reuse the pieces we built in earlier tasks
@@ -43,6 +44,8 @@ def run_from_file(html_path: Path, db_path: Path = DB_PATH) -> int:
     init_db(conn)
     # Save the stories; the return value is how many were new
     new_rows = save_stories(conn,stories)
+    # Keep the search index in sync with the table before closing
+    init_search_index(conn)
     # Always close the connection when finished
     conn.close()
     # Record the outcome
@@ -88,6 +91,8 @@ def run_online(pages: int, db_path: Path = DB_PATH) -> int:
             continue
         stories = parse_stories(html)
         total_new += save_stories(conn, stories)
+        # Index the new stories right after storing them, so search never falls behind
+        init_search_index(conn)
 
 
     # Close the database and report
