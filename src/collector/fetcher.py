@@ -24,7 +24,7 @@ def fetch_page(url:str) -> str | None:
         # Send the GET request and wait at most TIMEOUT_SECONDS
         response = requests.get(url,headers=headers,timeout=TIMEOUT_SECONDS)
         # Raise HTTPError for 4xx/5xx status codes (parentheses call the method)
-        response.raise_for_status
+        response.raise_for_status()
     # Timeout is a subclass of RequestException, so it must be listed FIRST
     except requests.exceptions.Timeout:
         # Record an ERROR-level message including the URL

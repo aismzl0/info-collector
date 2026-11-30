@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     # Offline mode if a file was given, otherwise the polite online crawl
     if args.from_file is not None:
         run_from_file(args.from_file, args.db)
+        return 0
     else:
         run_online(args.pages, args.db)
         return 0
