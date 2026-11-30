@@ -15,6 +15,7 @@ requires-python = ">=3.10"
 dependencies = [
     "requests",
     "beautifulsoup4",
+    "python-dotenv",
 ]
 
 # Tell setuptools our packages live inside the "src" folder
